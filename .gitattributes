@@ -1,0 +1,11 @@
+# C6 Fix: Normalize line endings for all text files to LF (Linux-safe for lab PCs)
+* text=auto eol=lf
+
+# Windows batch files must keep CRLF line endings for cmd.exe
+*.bat text eol=crlf
+
+# Keep binary/data files untouched
+*.dat binary
+*.exe binary
+*.png binary
+*.pdf binary

@@ -1,0 +1,10 @@
+*.exe
+*.o
+*.obj
+bin/
+*.rar
+*.zip
+.vscode/
+# scratch files written by the test suite
+tests/tmp_data/*.dat
+.vs/

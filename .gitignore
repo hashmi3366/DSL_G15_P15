@@ -8,3 +8,9 @@ bin/
 # scratch files written by the test suite
 tests/tmp_data/*.dat
 .vs/
+
+# Build outputs
+build/
+*.out
+*.dll
+*.so

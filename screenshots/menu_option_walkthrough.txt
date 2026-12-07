@@ -1,0 +1,773 @@
+CS 216L P15 - Bank Transaction System with Fraud Detection (Group 15)
+Text copy of every screenshot in this folder, captured from real runs of bank_system.exe
+(typed input is shown right after each prompt, as in the console).
+
+====================================================================================================
+01_startup_and_menu.png  |  Program start: dataset loaded and main menu
+====================================================================================================
+=================================================================
+       AIR UNIVERSITY - CS 216L DATA STRUCTURES LAB             
+               SEMESTER PROJECT (FALL 2026)                      
+   P15: BANK TRANSACTION SYSTEM WITH FRAUD DETECTION            
+=================================================================
+Group 15 Members:
+  - Abdul Rehman Hashmi         (2504763) - Team Leader
+  - Muhammad Abdullah Siddiqui  (2501233) - Member
+  - Meerab Yaseen               (2501372) - Member
+Instructor: Mr. Shakir Hussain
+=================================================================
+
+Initializing system and loading dataset from 'data'...
+[SUCCESS] Loaded 1200 accounts, 3089 transactions, and 60 pending queue requests from data
+
+=================================================================
+   AIR UNIVERSITY - CS 216L DATA STRUCTURES LAB SEMESTER PROJECT 
+   P15: BANK TRANSACTION SYSTEM WITH FRAUD DETECTION (GROUP 15)   
+=================================================================
+ [1]  Create New Bank Account
+ [2]  Deposit Funds into Account
+ [3]  Withdraw Funds from Account
+ [4]  Transfer Funds (Intra-Bank or Queued Inter-Bank)
+ [5]  Process Pending Inter-Bank Transfers (Queue FIFO)
+ [6]  Lookup Account by Account Number (AVL Tree O(log n))
+ [7]  Lookup Account by CNIC (Hash Table O(1))
+ [8]  View Account Transaction History (Doubly Linked List)
+ [9]  Reverse Last N Transactions of Account (Stack LIFO)
+ [10] Run Fraud Detection (Graph Cycle Detection via Iterative DFS)
+ [11] Display Top 10 Accounts by Balance (Max-Heap)
+ [12] Delete / Close Account (AVL Tree & Hash Table Removal)
+ [13] View System Architecture & Data Structure Diagnostics
+ [14] Save Data to Files (accounts.dat, transactions.dat, pending.dat)
+ [15] Load Data from Files (default or another dataset folder)
+ [0]  Exit System
+=================================================================
+Enter your choice [0-15]: 
+
+====================================================================================================
+02_option01_create_account.png  |  Option 1: create account (lowercase bank code stored as HBL)
+====================================================================================================
+Enter your choice [0-15]: 1
+
+--- CREATE NEW ACCOUNT ---
+Enter 13-digit CNIC (no dashes): 3520199887766
+Enter Account Holder Full Name: Ayesha Khan
+Enter Bank Code (e.g. HBL, UBL, MEBL, MCB, BAFL, AIR): hbl
+Enter Initial Opening Deposit (PKR): 25000
+[SUCCESS] Account created successfully!
+          Account Number: 1000001201
+          Account Holder: Ayesha Khan
+          CNIC:           3520199887766
+          Bank:           HBL
+          Balance:        PKR 25000.00
+
+====================================================================================================
+03_option02_deposit.png  |  Option 2: deposit
+====================================================================================================
+Enter your choice [0-15]: 2
+
+--- DEPOSIT FUNDS ---
+Enter Account Number: 1000000002
+Enter Deposit Amount (PKR): 15000
+[SUCCESS] Deposited PKR 15000.00 into Account #1000000002. New Balance: PKR 154200.00
+
+====================================================================================================
+04_option03_withdraw.png  |  Option 3: withdraw (insufficient funds rejected, valid withdrawal done)
+====================================================================================================
+Enter your choice [0-15]: 3
+
+--- WITHDRAW FUNDS ---
+Enter Account Number: 1000000001
+Enter Withdrawal Amount (PKR): 50000
+[ERROR] Insufficient funds! Current balance: PKR 39900.00, Requested: PKR 50000.00
+
+=================================================================
+   AIR UNIVERSITY - CS 216L DATA STRUCTURES LAB SEMESTER PROJECT 
+   P15: BANK TRANSACTION SYSTEM WITH FRAUD DETECTION (GROUP 15)   
+=================================================================
+ [1]  Create New Bank Account
+ [2]  Deposit Funds into Account
+ [3]  Withdraw Funds from Account
+ [4]  Transfer Funds (Intra-Bank or Queued Inter-Bank)
+ [5]  Process Pending Inter-Bank Transfers (Queue FIFO)
+ [6]  Lookup Account by Account Number (AVL Tree O(log n))
+ [7]  Lookup Account by CNIC (Hash Table O(1))
+ [8]  View Account Transaction History (Doubly Linked List)
+ [9]  Reverse Last N Transactions of Account (Stack LIFO)
+ [10] Run Fraud Detection (Graph Cycle Detection via Iterative DFS)
+ [11] Display Top 10 Accounts by Balance (Max-Heap)
+ [12] Delete / Close Account (AVL Tree & Hash Table Removal)
+ [13] View System Architecture & Data Structure Diagnostics
+ [14] Save Data to Files (accounts.dat, transactions.dat, pending.dat)
+ [15] Load Data from Files (default or another dataset folder)
+ [0]  Exit System
+=================================================================
+Enter your choice [0-15]: 3
+
+--- WITHDRAW FUNDS ---
+Enter Account Number: 1000000002
+Enter Withdrawal Amount (PKR): 5000
+[SUCCESS] Withdrew PKR 5000.00 from Account #1000000002. New Balance: PKR 134200.00
+
+====================================================================================================
+05_option04_transfer.png  |  Option 4: same-bank transfer (immediate) and inter-bank transfer (queued)
+====================================================================================================
+Enter your choice [0-15]: 4
+
+--- TRANSFER FUNDS ---
+Enter Sender Account Number: 1000000012
+Enter Receiver Account Number: 1000000014
+Enter Transfer Amount (PKR): 20000
+[SUCCESS] Intra-Bank Transfer Completed Immediately!
+          From: Account #1000000012 (Hussain Somra)
+          To:   Account #1000000014 (Tariq Yaseen)
+          Amount: PKR 20000.00 | Bank: HBL
+
+=================================================================
+   AIR UNIVERSITY - CS 216L DATA STRUCTURES LAB SEMESTER PROJECT 
+   P15: BANK TRANSACTION SYSTEM WITH FRAUD DETECTION (GROUP 15)   
+=================================================================
+ [1]  Create New Bank Account
+ [2]  Deposit Funds into Account
+ [3]  Withdraw Funds from Account
+ [4]  Transfer Funds (Intra-Bank or Queued Inter-Bank)
+ [5]  Process Pending Inter-Bank Transfers (Queue FIFO)
+ [6]  Lookup Account by Account Number (AVL Tree O(log n))
+ [7]  Lookup Account by CNIC (Hash Table O(1))
+ [8]  View Account Transaction History (Doubly Linked List)
+ [9]  Reverse Last N Transactions of Account (Stack LIFO)
+ [10] Run Fraud Detection (Graph Cycle Detection via Iterative DFS)
+ [11] Display Top 10 Accounts by Balance (Max-Heap)
+ [12] Delete / Close Account (AVL Tree & Hash Table Removal)
+ [13] View System Architecture & Data Structure Diagnostics
+ [14] Save Data to Files (accounts.dat, transactions.dat, pending.dat)
+ [15] Load Data from Files (default or another dataset folder)
+ [0]  Exit System
+=================================================================
+Enter your choice [0-15]: 4
+
+--- TRANSFER FUNDS ---
+Enter Sender Account Number: 1000000012
+Enter Receiver Account Number: 1000000003
+Enter Transfer Amount (PKR): 10000
+[QUEUED] Inter-Bank Transfer enqueued into FIFO Queue!
+         Request ID:     #7000000061
+         Sender Bank:    HBL (Acc #1000000012)
+         Receiver Bank:  UBL (Acc #1000000003)
+         Amount:         PKR 10000.00
+         Current Queue Length: 61
+
+====================================================================================================
+06_option05_process_queue.png  |  Option 5: process pending inter-bank transfers (FIFO queue)
+====================================================================================================
+Enter your choice [0-15]: 5
+
+======================================================
+   PROCESSING INTER-BANK TRANSFER QUEUE (FIFO)        
+======================================================
+[COMPLETED] Req #7000000001: Transferred PKR 8000.00 from Acc #1000000283 (AIR) to Acc #1000000721 (BAFL)
+[COMPLETED] Req #7000000002: Transferred PKR 13000.00 from Acc #1000000649 (MCB) to Acc #1000000884 (NBP)
+[COMPLETED] Req #7000000003: Transferred PKR 22000.00 from Acc #1000000415 (AIR) to Acc #1000000236 (HBL)
+[COMPLETED] Req #7000000004: Transferred PKR 19000.00 from Acc #1000001033 (NBP) to Acc #1000000254 (UBL)
+[COMPLETED] Req #7000000005: Transferred PKR 32000.00 from Acc #1000001034 (MCB) to Acc #1000000263 (AIR)
+[COMPLETED] Req #7000000006: Transferred PKR 24000.00 from Acc #1000000635 (UBL) to Acc #1000001016 (AIR)
+[COMPLETED] Req #7000000007: Transferred PKR 21000.00 from Acc #1000000194 (BAFL) to Acc #1000001023 (NBP)
+[COMPLETED] Req #7000000008: Transferred PKR 16000.00 from Acc #1000001030 (AIR) to Acc #1000000920 (MEBL)
+[COMPLETED] Req #7000000009: Transferred PKR 21000.00 from Acc #1000000801 (MEBL) to Acc #1000000963 (UBL)
+[COMPLETED] Req #7000000010: Transferred PKR 19000.00 from Acc #1000001032 (BAFL) to Acc #1000000232 (AIR)
+[COMPLETED] Req #7000000011: Transferred PKR 6000.00 from Acc #1000000808 (BAFL) to Acc #1000000584 (UBL)
+[COMPLETED] Req #7000000012: Transferred PKR 23000.00 from Acc #1000000657 (HBL) to Acc #1000000070 (BAFL)
+[COMPLETED] Req #7000000013: Transferred PKR 19000.00 from Acc #1000000071 (HBL) to Acc #1000001139 (NBP)
+[COMPLETED] Req #7000000014: Transferred PKR 22000.00 from Acc #1000000437 (NBP) to Acc #1000000021 (MEBL)
+[COMPLETED] Req #7000000015: Transferred PKR 9000.00 from Acc #1000000794 (UBL) to Acc #1000000907 (HBL)
+[COMPLETED] Req #7000000016: Transferred PKR 11000.00 from Acc #1000000571 (MCB) to Acc #1000000464 (BAFL)
+[COMPLETED] Req #7000000017: Transferred PKR 10000.00 from Acc #1000000978 (NBP) to Acc #1000000727 (MEBL)
+[COMPLETED] Req #7000000018: Transferred PKR 19000.00 from Acc #1000000737 (BAFL) to Acc #1000000084 (MCB)
+[COMPLETED] Req #7000000019: Transferred PKR 21000.00 from Acc #1000000011 (MCB) to Acc #1000000614 (MEBL)
+[COMPLETED] Req #7000000020: Transferred PKR 20000.00 from Acc #1000001022 (HBL) to Acc #1000000151 (NBP)
+[COMPLETED] Req #7000000021: Transferred PKR 30000.00 from Acc #1000001128 (MCB) to Acc #1000000700 (HBL)
+[COMPLETED] Req #7000000022: Transferred PKR 19000.00 from Acc #1000000670 (MEBL) to Acc #1000000839 (HBL)
+[COMPLETED] Req #7000000023: Transferred PKR 20000.00 from Acc #1000000538 (HBL) to Acc #1000000857 (AIR)
+[COMPLETED] Req #7000000024: Transferred PKR 10000.00 from Acc #1000000986 (BAFL) to Acc #1000000821 (UBL)
+[COMPLETED] Req #7000000025: Transferred PKR 20000.00 from Acc #1000000775 (MEBL) to Acc #1000000494 (AIR)
+[COMPLETED] Req #7000000026: Transferred PKR 16000.00 from Acc #1000000805 (MCB) to Acc #1000000644 (BAFL)
+[COMPLETED] Req #7000000027: Transferred PKR 26000.00 from Acc #1000000309 (AIR) to Acc #1000000313 (BAFL)
+[COMPLETED] Req #7000000028: Transferred PKR 30000.00 from Acc #1000000383 (HBL) to Acc #1000000029 (BAFL)
+[COMPLETED] Req #7000000029: Transferred PKR 23000.00 from Acc #1000001011 (BAFL) to Acc #1000000484 (HBL)
+[COMPLETED] Req #7000000030: Transferred PKR 6000.00 from Acc #1000000485 (UBL) to Acc #1000000644 (BAFL)
+[COMPLETED] Req #7000000031: Transferred PKR 31000.00 from Acc #1000000010 (MCB) to Acc #1000000381 (AIR)
+[COMPLETED] Req #7000000032: Transferred PKR 20000.00 from Acc #1000000728 (MEBL) to Acc #1000000955 (AIR)
+[COMPLETED] Req #7000000033: Transferred PKR 29000.00 from Acc #1000000896 (BAFL) to Acc #1000000397 (UBL)
+[COMPLETED] Req #7000000034: Transferred PKR 28000.00 from Acc #1000000849 (AIR) to Acc #1000000182 (HBL)
+[COMPLETED] Req #7000000035: Transferred PKR 5000.00 from Acc #1000000843 (UBL) to Acc #1000000068 (NBP)
+[COMPLETED] Req #7000000036: Transferred PKR 26000.00 from Acc #1000000966 (AIR) to Acc #1000000575 (BAFL)
+[COMPLETED] Req #7000000037: Transferred PKR 18000.00 from Acc #1000000868 (MEBL) to Acc #1000001188 (AIR)
+[COMPLETED] Req #7000000038: Transferred PKR 14000.00 from Acc #1000000772 (BAFL) to Acc #1000001091 (MEBL)
+[COMPLETED] Req #7000000039: Transferred PKR 18000.00 from Acc #1000000888 (AIR) to Acc #1000000894 (MCB)
+[COMPLETED] Req #7000000040: Transferred PKR 26000.00 from Acc #1000000482 (NBP) to Acc #1000001179 (MEBL)
+[COMPLETED] Req #7000000041: Transferred PKR 27000.00 from Acc #1000000751 (MCB) to Acc #1000000555 (UBL)
+[COMPLETED] Req #7000000042: Transferred PKR 29000.00 from Acc #1000000566 (UBL) to Acc #1000000784 (HBL)
+[COMPLETED] Req #7000000043: Transferred PKR 8000.00 from Acc #1000000996 (BAFL) to Acc #1000000912 (UBL)
+[COMPLETED] Req #7000000044: Transferred PKR 19000.00 from Acc #1000000711 (MEBL) to Acc #1000001073 (HBL)
+[COMPLETED] Req #7000000045: Transferred PKR 24000.00 from Acc #1000000701 (HBL) to Acc #1000000452 (MCB)
+[COMPLETED] Req #7000000046: Transferred PKR 17000.00 from Acc #1000000679 (AIR) to Acc #1000000861 (MEBL)
+[COMPLETED] Req #7000000047: Transferred PKR 33000.00 from Acc #1000000664 (UBL) to Acc #1000000870 (MEBL)
+[COMPLETED] Req #7000000048: Transferred PKR 16000.00 from Acc #1000000666 (HBL) to Acc #1000000404 (MCB)
+[COMPLETED] Req #7000000049: Transferred PKR 34000.00 from Acc #1000000991 (HBL) to Acc #1000000203 (BAFL)
+[COMPLETED] Req #7000000050: Transferred PKR 11000.00 from Acc #1000000957 (HBL) to Acc #1000000110 (MCB)
+[COMPLETED] Req #7000000051: Transferred PKR 34000.00 from Acc #1000000122 (NBP) to Acc #1000000217 (MEBL)
+[COMPLETED] Req #7000000052: Transferred PKR 21000.00 from Acc #1000000691 (NBP) to Acc #1000000114 (UBL)
+[COMPLETED] Req #7000000053: Transferred PKR 21000.00 from Acc #1000000947 (HBL) to Acc #1000000445 (MEBL)
+[COMPLETED] Req #7000000054: Transferred PKR 25000.00 from Acc #1000000703 (MCB) to Acc #1000000870 (MEBL)
+[COMPLETED] Req #7000000055: Transferred PKR 8000.00 from Acc #1000000117 (HBL) to Acc #1000000772 (BAFL)
+[COMPLETED] Req #7000000056: Transferred PKR 25000.00 from Acc #1000001191 (MEBL) to Acc #1000001154 (MCB)
+[COMPLETED] Req #7000000057: Transferred PKR 34000.00 from Acc #1000000007 (UBL) to Acc #1000000788 (AIR)
+[COMPLETED] Req #7000000058: Transferred PKR 9000.00 from Acc #1000000126 (MEBL) to Acc #1000000586 (HBL)
+[COMPLETED] Req #7000000059: Transferred PKR 22000.00 from Acc #1000000007 (UBL) to Acc #1000000847 (AIR)
+[COMPLETED] Req #7000000060: Transferred PKR 12000.00 from Acc #1000000842 (BAFL) to Acc #1000000020 (MEBL)
+------------------------------------------------------
+Queue Batch Summary: Processed: 60 | Successful: 60 | Failed: 0
+======================================================
+
+====================================================================================================
+07_option06_find_by_account_no.png  |  Option 6: find account by account number (AVL tree)
+====================================================================================================
+Enter your choice [0-15]: 6
+
+--- LOOKUP ACCOUNT BY NUMBER (AVL TREE) ---
+Enter Account Number: 1000000006
+
+>>> ACCOUNT DETAILS FOUND (via AVL Tree O(log n)):
+    Account Number: 1000000006
+    Holder Name:    Meerab Abbas
+    CNIC:           3520100000770
+    Bank Code:      BAFL
+    Current Balance: PKR 956000.00
+    Graph Vertex ID: 5
+    Total Recorded Txns: 4
+
+====================================================================================================
+08_option07_find_by_cnic.png  |  Option 7: find account by CNIC (hash table)
+====================================================================================================
+Enter your choice [0-15]: 7
+
+--- LOOKUP ACCOUNT BY CNIC (HASH TABLE) ---
+Enter 13-digit CNIC: 3520100000770
+
+>>> ACCOUNT DETAILS FOUND (via Hash Table O(1) avg):
+    Account Number: 1000000006
+    Holder Name:    Meerab Abbas
+    CNIC:           3520100000770
+    Bank Code:      BAFL
+    Current Balance: PKR 956000.00
+    Graph Vertex ID: 5
+
+====================================================================================================
+09_option08_history.png  |  Option 8: transaction history, newest first (doubly linked list)
+====================================================================================================
+Enter your choice [0-15]: 8
+
+--- VIEW TRANSACTION HISTORY (DOUBLY LINKED LIST) ---
+Enter Account Number: 1000000006
+
+Account #1000000006 (Meerab Abbas) Transaction History [Total: 4]:
+Choose display order: [1] Forward (Oldest to Newest)  [2] Backward (Newest to Oldest): 2
+
+--- History (Backward: Newest First) ---
+  1. [Txn #5000003060] TRANSFER_IN Amount: PKR 850000.00 (From: 1000000026)
+  2. [Txn #5000003055] TRANSFER_OUT Amount: PKR 850000.00 (To: 1000000013)
+  3. [Txn #5000002547] TRANSFER_OUT Amount: PKR 16000.00 (To: 1000000945)
+  4. [Txn #5000000006] DEPOSIT Amount: PKR 972000.00
+
+====================================================================================================
+10_option09_reverse_last_n.png  |  Option 9: reverse last 2 transactions, newest first (stack)
+====================================================================================================
+Enter your choice [0-15]: 9
+
+--- REVERSE LAST N TRANSACTIONS (STACK LIFO) ---
+Enter Account Number: 1000000002
+Enter number of transactions to reverse (N): 2
+
+[ACTION] Found 2 transactions to reverse using Stack (LIFO order):
+  - [REVERSED WITHDRAW] Txn #5000003091 of PKR 4000.00 refunded.
+  - [REVERSED DEPOSIT] Txn #5000003090 of PKR 10000.00 deducted.
+[SUMMARY] Successfully reversed 2 of 2 targeted transactions. New Balance: PKR 139200.00
+
+====================================================================================================
+11_option10_fraud_detection.png  |  Option 10: fraud ring detection (graph + iterative DFS)
+====================================================================================================
+Enter your choice [0-15]: 10
+
+======================================================
+   RUNNING FRAUD DETECTION (ITERATIVE DFS ON GRAPH)   
+======================================================
+[ALGORITHM] White / Grey / Black color tracking using Stack<DFSFrame> (No recursion)
+[CRITERIA]  Flagging circular transfer loops of length 3 to 10 (e.g. A -> B -> C -> A)
+------------------------------------------------------
+
+>>> [ALERT - FRAUD CYCLE #1 DETECTED!]
+    Cycle Length:  3 hops
+    Total Volume:  PKR 2550000.00
+    Circular Path of Accounts:
+      [0] Acc #1000000006 (Meerab Abbas | BAFL | CNIC: 3520100000770)
+             |
+             v (PKR 850000.00)
+      [1] Acc #1000000013 (Zainab Somra | HBL | CNIC: 3520100001704)
+             |
+             v (PKR 850000.00)
+      [2] Acc #1000000026 (Hafsah Somra | HBL | CNIC: 3520100003524)
+             |
+             v (PKR 850000.00)
+      [3] Acc #1000000006 (Meerab Abbas | BAFL | CNIC: 3520100000770)
+    Action Recommended: Freeze involved accounts and request AML verification.
+
+>>> [ALERT - FRAUD CYCLE #2 DETECTED!]
+    Cycle Length:  4 hops
+    Total Volume:  PKR 5000000.00
+    Circular Path of Accounts:
+      [0] Acc #1000000101 (Meerab Ameer | MEBL | CNIC: 3520100013746)
+             |
+             v (PKR 1250000.00)
+      [1] Acc #1000000106 (Fatima Ameer | AIR | CNIC: 3520100014395)
+             |
+             v (PKR 1250000.00)
+      [2] Acc #1000000111 (Ali Ahmed | NBP | CNIC: 3520100015141)
+             |
+             v (PKR 1250000.00)
+      [3] Acc #1000000116 (Maham Riaz | MCB | CNIC: 3520100015780)
+             |
+             v (PKR 1250000.00)
+      [4] Acc #1000000101 (Meerab Ameer | MEBL | CNIC: 3520100013746)
+    Action Recommended: Freeze involved accounts and request AML verification.
+
+>>> [ALERT - FRAUD CYCLE #3 DETECTED!]
+    Cycle Length:  5 hops
+    Total Volume:  PKR 2250000.00
+    Circular Path of Accounts:
+      [0] Acc #1000000201 (Alishba Kazmi | AIR | CNIC: 3520100027485)
+             |
+             v (PKR 450000.00)
+      [1] Acc #1000000211 (Usman Kazmi | NBP | CNIC: 3520100028849)
+             |
+             v (PKR 450000.00)
+      [2] Acc #1000000221 (Eman Khan | AIR | CNIC: 3520100030195)
+             |
+             v (PKR 450000.00)
+      [3] Acc #1000000231 (Muhammad Ameer | MCB | CNIC: 3520100031548)
+             |
+             v (PKR 450000.00)
+      [4] Acc #1000000241 (Zain Ahmed | BAFL | CNIC: 3520100032941)
+             |
+             v (PKR 450000.00)
+      [5] Acc #1000000201 (Alishba Kazmi | AIR | CNIC: 3520100027485)
+    Action Recommended: Freeze involved accounts and request AML verification.
+
+>>> [ALERT - FRAUD CYCLE #4 DETECTED!]
+    Cycle Length:  3 hops
+    Total Volume:  PKR 1800000.00
+    Circular Path of Accounts:
+      [0] Acc #1000000301 (Omer Somra | HBL | CNIC: 3520100041141)
+             |
+             v (PKR 600000.00)
+      [1] Acc #1000000311 (Meerab Kazmi | HBL | CNIC: 3520100042545)
+             |
+             v (PKR 600000.00)
+      [2] Acc #1000000321 (Ayesha Hashmi | BAFL | CNIC: 3520100043939)
+             |
+             v (PKR 600000.00)
+      [3] Acc #1000000301 (Omer Somra | HBL | CNIC: 3520100041141)
+    Action Recommended: Freeze involved accounts and request AML verification.
+
+[RESULT] 4 suspicious money cycle(s) found.
+======================================================
+
+====================================================================================================
+12_option11_top10_maxheap.png  |  Option 11: top 10 accounts by balance (max-heap)
+====================================================================================================
+Enter your choice [0-15]: 11
+
+======================================================
+   TOP 10 ACCOUNTS BY BALANCE (MAX-HEAP EXTRACTION)   
+======================================================
+Rank | Account No  | Holder Name          | Bank | Balance (PKR)
+-----+-------------+----------------------+------+--------------------
+ #1  | 1000000651 | Bilal Hashmi         | MEBL | 1527500.00
+ #2  | 1000000126 | Usman Somra          | MEBL | 1517800.00
+ #3  | 1000000203 | Maryam Iqbal         | BAFL | 1496600.00
+ #4  | 1000001032 | Jaweria Yaseen       | BAFL | 1496300.00
+ #5  | 1000000942 | Fatima Kazmi         | HBL  | 1495000.00
+ #6  | 1000000441 | Omer Riaz            | HBL  | 1494900.00
+ #7  | 1000000794 | Ahmed Riaz           | UBL  | 1494800.00
+ #8  | 1000000120 | Jaweria Farooqi      | BAFL | 1494000.00
+ #9  | 1000000073 | Tariq Riaz           | HBL  | 1490700.00
+ #10 | 1000000832 | Muhammad Siddiqui    | BAFL | 1490600.00
+======================================================
+
+====================================================================================================
+13_option12_delete_account.png  |  Option 12: close account (rejected with balance; zero-balance account closed)
+====================================================================================================
+Enter your choice [0-15]: 12
+
+--- DELETE / CLOSE ACCOUNT (AVL TREE & HASH TABLE REMOVAL) ---
+Enter Account Number to close: 1000000001
+[ERROR] Cannot close Account #1000000001: Account has an active balance of PKR 39900.00.
+        Please withdraw or transfer all funds to zero the balance before closing the account.
+
+=================================================================
+   AIR UNIVERSITY - CS 216L DATA STRUCTURES LAB SEMESTER PROJECT 
+   P15: BANK TRANSACTION SYSTEM WITH FRAUD DETECTION (GROUP 15)   
+=================================================================
+ [1]  Create New Bank Account
+ [2]  Deposit Funds into Account
+ [3]  Withdraw Funds from Account
+ [4]  Transfer Funds (Intra-Bank or Queued Inter-Bank)
+ [5]  Process Pending Inter-Bank Transfers (Queue FIFO)
+ [6]  Lookup Account by Account Number (AVL Tree O(log n))
+ [7]  Lookup Account by CNIC (Hash Table O(1))
+ [8]  View Account Transaction History (Doubly Linked List)
+ [9]  Reverse Last N Transactions of Account (Stack LIFO)
+ [10] Run Fraud Detection (Graph Cycle Detection via Iterative DFS)
+ [11] Display Top 10 Accounts by Balance (Max-Heap)
+ [12] Delete / Close Account (AVL Tree & Hash Table Removal)
+ [13] View System Architecture & Data Structure Diagnostics
+ [14] Save Data to Files (accounts.dat, transactions.dat, pending.dat)
+ [15] Load Data from Files (default or another dataset folder)
+ [0]  Exit System
+=================================================================
+Enter your choice [0-15]: 1
+
+--- CREATE NEW ACCOUNT ---
+Enter 13-digit CNIC (no dashes): 3520199887700
+Enter Account Holder Full Name: Temp Closing
+Enter Bank Code (e.g. HBL, UBL, MEBL, MCB, BAFL, AIR): UBL
+Enter Initial Opening Deposit (PKR): 0
+[SUCCESS] Account created successfully!
+          Account Number: 1000001201
+          Account Holder: Temp Closing
+          CNIC:           3520199887700
+          Bank:           UBL
+          Balance:        PKR 0.00
+
+=================================================================
+   AIR UNIVERSITY - CS 216L DATA STRUCTURES LAB SEMESTER PROJECT 
+   P15: BANK TRANSACTION SYSTEM WITH FRAUD DETECTION (GROUP 15)   
+=================================================================
+ [1]  Create New Bank Account
+ [2]  Deposit Funds into Account
+ [3]  Withdraw Funds from Account
+ [4]  Transfer Funds (Intra-Bank or Queued Inter-Bank)
+ [5]  Process Pending Inter-Bank Transfers (Queue FIFO)
+ [6]  Lookup Account by Account Number (AVL Tree O(log n))
+ [7]  Lookup Account by CNIC (Hash Table O(1))
+ [8]  View Account Transaction History (Doubly Linked List)
+ [9]  Reverse Last N Transactions of Account (Stack LIFO)
+ [10] Run Fraud Detection (Graph Cycle Detection via Iterative DFS)
+ [11] Display Top 10 Accounts by Balance (Max-Heap)
+ [12] Delete / Close Account (AVL Tree & Hash Table Removal)
+ [13] View System Architecture & Data Structure Diagnostics
+ [14] Save Data to Files (accounts.dat, transactions.dat, pending.dat)
+ [15] Load Data from Files (default or another dataset folder)
+ [0]  Exit System
+=================================================================
+Enter your choice [0-15]: 12
+
+--- DELETE / CLOSE ACCOUNT (AVL TREE & HASH TABLE REMOVAL) ---
+Enter Account Number to close: 1000001201
+[SUCCESS] Account #1000001201 (Temp Closing, CNIC: 3520199887700) has been successfully closed and removed from AVL Tree and Hash Table.
+
+====================================================================================================
+14_option13_diagnostics.png  |  Option 13: data structure diagnostics
+====================================================================================================
+Enter your choice [0-15]: 13
+
+======================================================
+         DATA STRUCTURE DIAGNOSTICS & STATUS         
+======================================================
+ 1. AVL Tree (Accounts Store):
+    - Total Nodes (Accounts): 1200
+    - Tree Height:            11
+    - Complexity:             O(log n) balanced search & insert
+ 2. Hash Table (CNIC Index):
+    - Total Entries Indexed:  1200
+    - Table Capacity (Prime): 2003
+    - Current Load Factor:    0.599101 (rehash at > 0.75)
+    - Complexity:             O(1) average lookup
+ 3. Pending Queue (Inter-Bank Clearing):
+    - Queued Requests:        60
+    - Complexity:             O(1) FIFO enqueue/dequeue
+ 4. Directed Graph (Money Transfer Network):
+    - Vertices (Accounts):    1200
+    - Cycle Detection:        Iterative DFS (White/Grey/Black, Stack)
+ 5. Max-Heap:
+    - Used for:               O(n) build, O(k log n) Top 10 balances
+ 6. Doubly Linked List:
+    - Used for:               Per-account audit history & tail-first reversal
+ 7. Stack:
+    - Used for:               LIFO reversal of last N transactions & DFS
+======================================================
+
+====================================================================================================
+15_option14_save.png  |  Option 14: save all data to files
+====================================================================================================
+Enter your choice [0-15]: 14
+[SUCCESS] Saved 1200 accounts and persistence state to data
+
+====================================================================================================
+16_option15_load.png  |  Option 15: load data (missing folder handled, then a different 1,500-account dataset)
+====================================================================================================
+Enter your choice [0-15]: 15
+
+--- LOAD DATA FROM FILES ---
+Folder must contain accounts.dat (transactions.dat and pending.dat are optional).
+Enter data folder path (press Enter for current: data): no_such_folder
+[WARN] No existing accounts file found at no_such_folder/accounts.dat. Starting clean.
+
+=================================================================
+   AIR UNIVERSITY - CS 216L DATA STRUCTURES LAB SEMESTER PROJECT 
+   P15: BANK TRANSACTION SYSTEM WITH FRAUD DETECTION (GROUP 15)   
+=================================================================
+ [1]  Create New Bank Account
+ [2]  Deposit Funds into Account
+ [3]  Withdraw Funds from Account
+ [4]  Transfer Funds (Intra-Bank or Queued Inter-Bank)
+ [5]  Process Pending Inter-Bank Transfers (Queue FIFO)
+ [6]  Lookup Account by Account Number (AVL Tree O(log n))
+ [7]  Lookup Account by CNIC (Hash Table O(1))
+ [8]  View Account Transaction History (Doubly Linked List)
+ [9]  Reverse Last N Transactions of Account (Stack LIFO)
+ [10] Run Fraud Detection (Graph Cycle Detection via Iterative DFS)
+ [11] Display Top 10 Accounts by Balance (Max-Heap)
+ [12] Delete / Close Account (AVL Tree & Hash Table Removal)
+ [13] View System Architecture & Data Structure Diagnostics
+ [14] Save Data to Files (accounts.dat, transactions.dat, pending.dat)
+ [15] Load Data from Files (default or another dataset folder)
+ [0]  Exit System
+=================================================================
+Enter your choice [0-15]: 15
+
+--- LOAD DATA FROM FILES ---
+Folder must contain accounts.dat (transactions.dat and pending.dat are optional).
+Enter data folder path (press Enter for current: data): instructor_data
+[SUCCESS] Loaded 1500 accounts, 3786 transactions, and 60 pending queue requests from instructor_data
+
+====================================================================================================
+17_option00_exit.png  |  Option 0: save and exit
+====================================================================================================
+Enter your choice [0-15]: 0
+
+Saving all system data before exit...
+[SUCCESS] Saved 1200 accounts and persistence state to data
+Exiting Bank Transaction System. Goodbye!
+
+====================================================================================================
+18_input_validation.png  |  Invalid input is rejected without crashing (letters, bad CNIC, '|' in name)
+====================================================================================================
+Enter your choice [0-15]: abc
+[ERROR] Invalid choice: Please enter digits only between 0 and 15.
+
+=================================================================
+   AIR UNIVERSITY - CS 216L DATA STRUCTURES LAB SEMESTER PROJECT 
+   P15: BANK TRANSACTION SYSTEM WITH FRAUD DETECTION (GROUP 15)   
+=================================================================
+ [1]  Create New Bank Account
+ [2]  Deposit Funds into Account
+ [3]  Withdraw Funds from Account
+ [4]  Transfer Funds (Intra-Bank or Queued Inter-Bank)
+ [5]  Process Pending Inter-Bank Transfers (Queue FIFO)
+ [6]  Lookup Account by Account Number (AVL Tree O(log n))
+ [7]  Lookup Account by CNIC (Hash Table O(1))
+ [8]  View Account Transaction History (Doubly Linked List)
+ [9]  Reverse Last N Transactions of Account (Stack LIFO)
+ [10] Run Fraud Detection (Graph Cycle Detection via Iterative DFS)
+ [11] Display Top 10 Accounts by Balance (Max-Heap)
+ [12] Delete / Close Account (AVL Tree & Hash Table Removal)
+ [13] View System Architecture & Data Structure Diagnostics
+ [14] Save Data to Files (accounts.dat, transactions.dat, pending.dat)
+ [15] Load Data from Files (default or another dataset folder)
+ [0]  Exit System
+=================================================================
+Enter your choice [0-15]: 2
+
+--- DEPOSIT FUNDS ---
+Enter Account Number: 12ab
+[ERROR] Invalid account number: Must be digits only.
+
+=================================================================
+   AIR UNIVERSITY - CS 216L DATA STRUCTURES LAB SEMESTER PROJECT 
+   P15: BANK TRANSACTION SYSTEM WITH FRAUD DETECTION (GROUP 15)   
+=================================================================
+ [1]  Create New Bank Account
+ [2]  Deposit Funds into Account
+ [3]  Withdraw Funds from Account
+ [4]  Transfer Funds (Intra-Bank or Queued Inter-Bank)
+ [5]  Process Pending Inter-Bank Transfers (Queue FIFO)
+ [6]  Lookup Account by Account Number (AVL Tree O(log n))
+ [7]  Lookup Account by CNIC (Hash Table O(1))
+ [8]  View Account Transaction History (Doubly Linked List)
+ [9]  Reverse Last N Transactions of Account (Stack LIFO)
+ [10] Run Fraud Detection (Graph Cycle Detection via Iterative DFS)
+ [11] Display Top 10 Accounts by Balance (Max-Heap)
+ [12] Delete / Close Account (AVL Tree & Hash Table Removal)
+ [13] View System Architecture & Data Structure Diagnostics
+ [14] Save Data to Files (accounts.dat, transactions.dat, pending.dat)
+ [15] Load Data from Files (default or another dataset folder)
+ [0]  Exit System
+=================================================================
+Enter your choice [0-15]: 1
+
+--- CREATE NEW ACCOUNT ---
+Enter 13-digit CNIC (no dashes): 35201-1234567
+[ERROR] Invalid CNIC: Must be exactly 13 digits without dashes or letters.
+
+=================================================================
+   AIR UNIVERSITY - CS 216L DATA STRUCTURES LAB SEMESTER PROJECT 
+   P15: BANK TRANSACTION SYSTEM WITH FRAUD DETECTION (GROUP 15)   
+=================================================================
+ [1]  Create New Bank Account
+ [2]  Deposit Funds into Account
+ [3]  Withdraw Funds from Account
+ [4]  Transfer Funds (Intra-Bank or Queued Inter-Bank)
+ [5]  Process Pending Inter-Bank Transfers (Queue FIFO)
+ [6]  Lookup Account by Account Number (AVL Tree O(log n))
+ [7]  Lookup Account by CNIC (Hash Table O(1))
+ [8]  View Account Transaction History (Doubly Linked List)
+ [9]  Reverse Last N Transactions of Account (Stack LIFO)
+ [10] Run Fraud Detection (Graph Cycle Detection via Iterative DFS)
+ [11] Display Top 10 Accounts by Balance (Max-Heap)
+ [12] Delete / Close Account (AVL Tree & Hash Table Removal)
+ [13] View System Architecture & Data Structure Diagnostics
+ [14] Save Data to Files (accounts.dat, transactions.dat, pending.dat)
+ [15] Load Data from Files (default or another dataset folder)
+ [0]  Exit System
+=================================================================
+Enter your choice [0-15]: 1
+
+--- CREATE NEW ACCOUNT ---
+Enter 13-digit CNIC (no dashes): 3520112345671
+Enter Account Holder Full Name: Ali|Khan
+[ERROR] Invalid name: Use 1-50 letters, spaces, '.', '-' or ' only.
+
+====================================================================================================
+19_demo_mode.png  |  bank_system.exe --demo (automated walkthrough, final part)
+====================================================================================================
+[COMPLETED] Req #7000000026: Transferred PKR 16000.00 from Acc #1000000805 (MCB) to Acc #1000000644 (BAFL)
+[COMPLETED] Req #7000000027: Transferred PKR 26000.00 from Acc #1000000309 (AIR) to Acc #1000000313 (BAFL)
+[COMPLETED] Req #7000000028: Transferred PKR 30000.00 from Acc #1000000383 (HBL) to Acc #1000000029 (BAFL)
+[COMPLETED] Req #7000000029: Transferred PKR 23000.00 from Acc #1000001011 (BAFL) to Acc #1000000484 (HBL)
+[COMPLETED] Req #7000000030: Transferred PKR 6000.00 from Acc #1000000485 (UBL) to Acc #1000000644 (BAFL)
+[COMPLETED] Req #7000000031: Transferred PKR 31000.00 from Acc #1000000010 (MCB) to Acc #1000000381 (AIR)
+[COMPLETED] Req #7000000032: Transferred PKR 20000.00 from Acc #1000000728 (MEBL) to Acc #1000000955 (AIR)
+[COMPLETED] Req #7000000033: Transferred PKR 29000.00 from Acc #1000000896 (BAFL) to Acc #1000000397 (UBL)
+[COMPLETED] Req #7000000034: Transferred PKR 28000.00 from Acc #1000000849 (AIR) to Acc #1000000182 (HBL)
+[COMPLETED] Req #7000000035: Transferred PKR 5000.00 from Acc #1000000843 (UBL) to Acc #1000000068 (NBP)
+[COMPLETED] Req #7000000036: Transferred PKR 26000.00 from Acc #1000000966 (AIR) to Acc #1000000575 (BAFL)
+[COMPLETED] Req #7000000037: Transferred PKR 18000.00 from Acc #1000000868 (MEBL) to Acc #1000001188 (AIR)
+[COMPLETED] Req #7000000038: Transferred PKR 14000.00 from Acc #1000000772 (BAFL) to Acc #1000001091 (MEBL)
+[COMPLETED] Req #7000000039: Transferred PKR 18000.00 from Acc #1000000888 (AIR) to Acc #1000000894 (MCB)
+[COMPLETED] Req #7000000040: Transferred PKR 26000.00 from Acc #1000000482 (NBP) to Acc #1000001179 (MEBL)
+[COMPLETED] Req #7000000041: Transferred PKR 27000.00 from Acc #1000000751 (MCB) to Acc #1000000555 (UBL)
+[COMPLETED] Req #7000000042: Transferred PKR 29000.00 from Acc #1000000566 (UBL) to Acc #1000000784 (HBL)
+[COMPLETED] Req #7000000043: Transferred PKR 8000.00 from Acc #1000000996 (BAFL) to Acc #1000000912 (UBL)
+[COMPLETED] Req #7000000044: Transferred PKR 19000.00 from Acc #1000000711 (MEBL) to Acc #1000001073 (HBL)
+[COMPLETED] Req #7000000045: Transferred PKR 24000.00 from Acc #1000000701 (HBL) to Acc #1000000452 (MCB)
+[COMPLETED] Req #7000000046: Transferred PKR 17000.00 from Acc #1000000679 (AIR) to Acc #1000000861 (MEBL)
+[COMPLETED] Req #7000000047: Transferred PKR 33000.00 from Acc #1000000664 (UBL) to Acc #1000000870 (MEBL)
+[COMPLETED] Req #7000000048: Transferred PKR 16000.00 from Acc #1000000666 (HBL) to Acc #1000000404 (MCB)
+[COMPLETED] Req #7000000049: Transferred PKR 34000.00 from Acc #1000000991 (HBL) to Acc #1000000203 (BAFL)
+[COMPLETED] Req #7000000050: Transferred PKR 11000.00 from Acc #1000000957 (HBL) to Acc #1000000110 (MCB)
+[COMPLETED] Req #7000000051: Transferred PKR 34000.00 from Acc #1000000122 (NBP) to Acc #1000000217 (MEBL)
+[COMPLETED] Req #7000000052: Transferred PKR 21000.00 from Acc #1000000691 (NBP) to Acc #1000000114 (UBL)
+[COMPLETED] Req #7000000053: Transferred PKR 21000.00 from Acc #1000000947 (HBL) to Acc #1000000445 (MEBL)
+[COMPLETED] Req #7000000054: Transferred PKR 25000.00 from Acc #1000000703 (MCB) to Acc #1000000870 (MEBL)
+[COMPLETED] Req #7000000055: Transferred PKR 8000.00 from Acc #1000000117 (HBL) to Acc #1000000772 (BAFL)
+[COMPLETED] Req #7000000056: Transferred PKR 25000.00 from Acc #1000001191 (MEBL) to Acc #1000001154 (MCB)
+[COMPLETED] Req #7000000057: Transferred PKR 34000.00 from Acc #1000000007 (UBL) to Acc #1000000788 (AIR)
+[COMPLETED] Req #7000000058: Transferred PKR 9000.00 from Acc #1000000126 (MEBL) to Acc #1000000586 (HBL)
+[COMPLETED] Req #7000000059: Transferred PKR 22000.00 from Acc #1000000007 (UBL) to Acc #1000000847 (AIR)
+[COMPLETED] Req #7000000060: Transferred PKR 12000.00 from Acc #1000000842 (BAFL) to Acc #1000000020 (MEBL)
+------------------------------------------------------
+Queue Batch Summary: Processed: 60 | Successful: 60 | Failed: 0
+======================================================
+
+Demonstrating transaction reversal via Stack on Acc #1000000006...
+
+[ACTION] Found 2 transactions to reverse using Stack (LIFO order):
+  - [REVERSED TRANSFER_IN] Txn #5000003060 of PKR 850000.00 returned to Acc #1000000026.
+  - [SKIPPED] Cannot reverse Transfer #5000003055: Counterpart account unavailable or has insufficient balance.
+[SUMMARY] Successfully reversed 1 of 2 targeted transactions. New Balance: PKR 106000.00
+
+[DEMO COMPLETE: All core and advanced features executed successfully!]
+
+====================================================================================================
+20_test_suite.png  |  Automated test suite, final part (154 passed, 0 failed)
+====================================================================================================
+[COMPLETED] Req #7000000038: Transferred PKR 14000.00 from Acc #1000000772 (BAFL) to Acc #1000001091 (MEBL)
+[COMPLETED] Req #7000000039: Transferred PKR 18000.00 from Acc #1000000888 (AIR) to Acc #1000000894 (MCB)
+[COMPLETED] Req #7000000040: Transferred PKR 26000.00 from Acc #1000000482 (NBP) to Acc #1000001179 (MEBL)
+[COMPLETED] Req #7000000041: Transferred PKR 27000.00 from Acc #1000000751 (MCB) to Acc #1000000555 (UBL)
+[COMPLETED] Req #7000000042: Transferred PKR 29000.00 from Acc #1000000566 (UBL) to Acc #1000000784 (HBL)
+[COMPLETED] Req #7000000043: Transferred PKR 8000.00 from Acc #1000000996 (BAFL) to Acc #1000000912 (UBL)
+[COMPLETED] Req #7000000044: Transferred PKR 19000.00 from Acc #1000000711 (MEBL) to Acc #1000001073 (HBL)
+[COMPLETED] Req #7000000045: Transferred PKR 24000.00 from Acc #1000000701 (HBL) to Acc #1000000452 (MCB)
+[COMPLETED] Req #7000000046: Transferred PKR 17000.00 from Acc #1000000679 (AIR) to Acc #1000000861 (MEBL)
+[COMPLETED] Req #7000000047: Transferred PKR 33000.00 from Acc #1000000664 (UBL) to Acc #1000000870 (MEBL)
+[COMPLETED] Req #7000000048: Transferred PKR 16000.00 from Acc #1000000666 (HBL) to Acc #1000000404 (MCB)
+[COMPLETED] Req #7000000049: Transferred PKR 34000.00 from Acc #1000000991 (HBL) to Acc #1000000203 (BAFL)
+[COMPLETED] Req #7000000050: Transferred PKR 11000.00 from Acc #1000000957 (HBL) to Acc #1000000110 (MCB)
+[COMPLETED] Req #7000000051: Transferred PKR 34000.00 from Acc #1000000122 (NBP) to Acc #1000000217 (MEBL)
+[COMPLETED] Req #7000000052: Transferred PKR 21000.00 from Acc #1000000691 (NBP) to Acc #1000000114 (UBL)
+[COMPLETED] Req #7000000053: Transferred PKR 21000.00 from Acc #1000000947 (HBL) to Acc #1000000445 (MEBL)
+[COMPLETED] Req #7000000054: Transferred PKR 25000.00 from Acc #1000000703 (MCB) to Acc #1000000870 (MEBL)
+[COMPLETED] Req #7000000055: Transferred PKR 8000.00 from Acc #1000000117 (HBL) to Acc #1000000772 (BAFL)
+[COMPLETED] Req #7000000056: Transferred PKR 25000.00 from Acc #1000001191 (MEBL) to Acc #1000001154 (MCB)
+[COMPLETED] Req #7000000057: Transferred PKR 34000.00 from Acc #1000000007 (UBL) to Acc #1000000788 (AIR)
+[COMPLETED] Req #7000000058: Transferred PKR 9000.00 from Acc #1000000126 (MEBL) to Acc #1000000586 (HBL)
+[COMPLETED] Req #7000000059: Transferred PKR 22000.00 from Acc #1000000007 (UBL) to Acc #1000000847 (AIR)
+[COMPLETED] Req #7000000060: Transferred PKR 12000.00 from Acc #1000000842 (BAFL) to Acc #1000000020 (MEBL)
+------------------------------------------------------
+Queue Batch Summary: Processed: 60 | Successful: 60 | Failed: 0
+======================================================
+  [PASS] Queue is empty after processing every pending request
+
+Executing Advanced Requirement: Reverse Last 2 Transactions of Acc #1000000006:
+
+[ACTION] Found 2 transactions to reverse using Stack (LIFO order):
+  - [REVERSED TRANSFER_IN] Txn #5000003060 of PKR 850000.00 returned to Acc #1000000026.
+  - [SKIPPED] Cannot reverse Transfer #5000003055: Counterpart account unavailable or has insufficient balance.
+[SUMMARY] Successfully reversed 1 of 2 targeted transactions. New Balance: PKR 106000.00
+  [PASS] Reversal on a dataset account reverses at least 1 transaction
+
+=================================================================
+  TOTAL TESTS PASSED: 154
+  TOTAL TESTS FAILED: 0
+=================================================================
+
+====================================================================================================
+21_load_invalid_data.png  |  Option 15: loading a dataset with invalid lines (each skipped with a warning)
+====================================================================================================
+Enter your choice [0-15]: 15
+
+--- LOAD DATA FROM FILES ---
+Folder must contain accounts.dat (transactions.dat and pending.dat are optional).
+Enter data folder path (press Enter for current: data): bad_data
+[WARN] bad_data/accounts.dat line 2 skipped: invalid balance '-500.00' (must be a number from 0 to 1000000000000.00 with at most 2 decimals)
+[WARN] bad_data/accounts.dat line 3 skipped: invalid balance '99999999999999.00' (must be a number from 0 to 1000000000000.00 with at most 2 decimals)
+[WARN] bad_data/accounts.dat line 4 skipped: invalid balance '1e9' (must be a number from 0 to 1000000000000.00 with at most 2 decimals)
+[WARN] bad_data/accounts.dat line 5 skipped: invalid balance '' (must be a number from 0 to 1000000000000.00 with at most 2 decimals)
+[WARN] bad_data/accounts.dat line 6 skipped: invalid CNIC '35201ABCDEFGH' (must be exactly 13 digits)
+[WARN] bad_data/accounts.dat line 7 skipped: invalid CNIC '352' (must be exactly 13 digits)
+[WARN] bad_data/accounts.dat line 8 skipped: invalid vertex id / count 'abc' (must be a whole number)
+[WARN] bad_data/accounts.dat line 9 skipped: empty bank code
+[WARN] bad_data/accounts.dat line 11 skipped: expected 6 fields (accountNo|cnic|name|bank|balance|vertexId) but found 7
+[WARN] bad_data/accounts.dat line 12 skipped: duplicate account number 1000000001
+[WARN] bad_data/accounts.dat line 13 skipped: duplicate CNIC 3520100000001
+[WARN] bad_data/transactions.dat line 2 skipped: unknown transaction type 'DEPOSITT'
+[WARN] bad_data/transactions.dat line 3 skipped: invalid amount '-10.00' (must be more than 0 and at most 999999999999.99, max 2 decimals)
+[WARN] bad_data/transactions.dat line 4 skipped: invalid amount '1e3' (must be more than 0 and at most 999999999999.99, max 2 decimals)
+[WARN] bad_data/transactions.dat line 5 skipped: invalid reversed flag '2' (must be 0 or 1)
+[WARN] bad_data/transactions.dat line 6 skipped: owner account 1000000002 is not in accounts.dat
+[WARN] bad_data/transactions.dat line 7 skipped: invalid owner account number
+[WARN] bad_data/pending.dat line 2 skipped: invalid amount '0.00' (must be more than 0 and at most 999999999999.99, max 2 decimals)
+[WARN] bad_data/pending.dat line 3 skipped: invalid receiver bank code ''
+[WARN] bad_data/pending.dat line 4 skipped: unknown status 'WAITING' (must be PENDING, COMPLETED or FAILED)
+[SUCCESS] Loaded 2 accounts, 2 transactions, and 1 pending queue requests from bad_data
+[WARN] 20 invalid line(s) were skipped (11 account, 6 transaction, 3 pending). The data in those lines was NOT loaded.

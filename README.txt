@@ -35,7 +35,7 @@ The full "who wrote which file and function" table is in docs/Report.pdf (Sectio
 - GitHub repository (private, instructor added as collaborator):
    https://github.com/hashmi3366/DSL_G15_P15.git
 - Demo video (5-7 minutes, every member speaks, unlisted YouTube / Google Drive):
-    <ADD DEMO VIDEO LINK HERE>
+    https://drive.google.com/file/d/1OLe3lk7d4oBDCnVWFkF0KEzpWCCYjUY4/view?usp=drive_link
 
 
 3. SUBMISSION

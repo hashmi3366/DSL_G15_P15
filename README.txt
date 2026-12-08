@@ -11,20 +11,21 @@
 --------------------------------------------------------------------------------
 1. Abdul Rehman Hashmi         (Reg ID: 2504763) - Group Leader / Core Architect
    Email: 2504763@students.au.edu.pk
-   Contribution: AVL Tree, Directed Graph & iterative DFS fraud-cycle search,
-                 BankSystem controller (transfers, reversal, delete, menu), main.cpp.
+   Contribution: AVL Tree, Hash Table (separate chaining & auto-rehash), Account class,
+                 strict field parsing (ParseUtils.h), dataset generator and dataset,
+                 build/run scripts, README.
 
 2. Muhammad Abdullah Siddiqui  (Reg ID: 2501233) - Member / Systems Engineer
    Email: 2501233@students.au.edu.pk
-   Contribution: Hash Table (separate chaining & auto-rehash), Doubly Linked List,
-                 Account & Transaction classes, dataset generator, file persistence
-                 with strict warn-and-skip loading (ParseUtils.h), DataPath.h path resolution.
+   Contribution: Directed Graph & iterative DFS fraud-cycle search, BankSystem
+                 controller (transfers, reversal, delete, save/load, menu), main.cpp,
+                 DataPath.h, report and screenshots.
 
 3. Meerab Yaseen               (Reg ID: 2501372) - Member / Algorithm Engineer
    Email: 2501372@students.au.edu.pk
-   Contribution: Linked FIFO Queue (inter-bank clearing), dynamic-array Stack,
-                 Max-Heap (buildHeap, extractMax, topK), TransferRequest class,
-                 automated test suite (154 assertions).
+   Contribution: Transaction class, Doubly Linked List, linked FIFO Queue (inter-bank
+                 clearing), TransferRequest class, dynamic-array Stack, Max-Heap
+                 (buildHeap, extractMax, topK), automated test suite (154 assertions).
 
 The full "who wrote which file and function" table is in docs/Report.pdf (Section 12).
 
@@ -32,12 +33,22 @@ The full "who wrote which file and function" table is in docs/Report.pdf (Sectio
 2. LINKS
 --------------------------------------------------------------------------------
 - GitHub repository (private, instructor added as collaborator):
-    <ADD GITHUB REPOSITORY LINK HERE>
+   https://github.com/hashmi3366/DSL_G15_P15.git
 - Demo video (5-7 minutes, every member speaks, unlisted YouTube / Google Drive):
     <ADD DEMO VIDEO LINK HERE>
 
 
-3. COMPILE COMMANDS (g++, C++17)
+3. SUBMISSION
+--------------------------------------------------------------------------------
+- Archive name (RAR only - ZIP/7z are not accepted):
+    DSL_G15_P15_2504763_2501233_2501372.rar
+- Submitted to BOTH Google Classroom ("DS Lab Project") and the instructor's
+  portfolio website. The two uploads must be the identical file.
+- SHA-256 of the RAR (post it as a PRIVATE comment on the GCR assignment):
+    certutil -hashfile DSL_G15_P15_2504763_2501233_2501372.rar SHA256
+
+
+4. COMPILE COMMANDS (g++, C++17)
 --------------------------------------------------------------------------------
 Run every command from the project root (the folder that contains src/ and data/).
 
@@ -54,7 +65,7 @@ Run every command from the project root (the folder that contains src/ and data/
   On Windows the outputs are bank_system.exe, run_tests.exe, data/generate_dataset.exe.
 
 
-4. RUN STEPS
+5. RUN STEPS
 --------------------------------------------------------------------------------
   ./bank_system                    Interactive menu (loads data/ automatically)
   ./bank_system --demo             Automated walkthrough of every feature, no input needed
@@ -83,7 +94,7 @@ Run every command from the project root (the folder that contains src/ and data/
   dataset afterwards, run ./data/generate_dataset again.
 
 
-5. DATA FILE FORMAT (for loading any dataset with --data or option 15)
+6. DATA FILE FORMAT (for loading any dataset with --data or option 15)
 --------------------------------------------------------------------------------
   accounts.dat      accountNo|cnic(13 digits)|holderName|bankCode|balance|vertexId
   transactions.dat  ownerAccountNo|txnId|type|fromAcc|toAcc|amount|unixTime|reversed(0/1)
@@ -104,7 +115,7 @@ Run every command from the project root (the folder that contains src/ and data/
   Only the first 20 warnings per file are printed; a summary line gives the total.
 
 
-6. PROJECT COMPLIANCE
+7. PROJECT COMPLIANCE
 --------------------------------------------------------------------------------
 - C++17, compiles with g++ -std=c++17 -Wall -Wextra -pedantic with zero warnings.
 - No STL containers or algorithms (no vector, list, stack, queue, deque,
@@ -125,7 +136,7 @@ Run every command from the project root (the folder that contains src/ and data/
   files are skipped with a warning (see section 6).
 
 
-7. FOLDER STRUCTURE
+8. FOLDER STRUCTURE
 --------------------------------------------------------------------------------
 DSL_G15_P15_2504763_2501233_2501372/
 |-- src/              Account.cpp, Transaction.cpp, TransferRequest.cpp, BankSystem.cpp, main.cpp
@@ -134,7 +145,7 @@ DSL_G15_P15_2504763_2501233_2501372/
 |                     plus Account.h, Transaction.h, TransferRequest.h, BankSystem.h, DataPath.h,
 |                     ParseUtils.h (strict field checks for reading the .dat files)
 |-- data/             accounts.dat, transactions.dat, pending.dat, generate_dataset.cpp
-|-- docs/             Report.pdf (final report) (report source)
+|-- docs/             Report.pdf (final report), Report.md / Report.html (report source)
 |   |-- screenshots/  One screenshot per menu option, demo mode and the test run
 |-- tests/            test_suite.cpp, tmp_data/ (scratch folder used by save/load tests)
 |-- Makefile, build.sh, run.sh, build.bat, run.bat, run_demo.bat, run_tests.bat, build_and_run.bat
